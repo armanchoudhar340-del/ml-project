@@ -1,0 +1,80 @@
+CASE STUDY 39 — PRESENTATION SCRIPT
+Simple Hinglish, slide by slide | Approx. 5–7 minutes
+
+Before presenting
+- The scores 18/20, 2/24, and 10/12 are illustrative examples from the assignment scenario, not actual company measurements.
+- If your teacher asks for real numbers, say: “Dataset was not supplied, so these numbers demonstrate how we would diagnose the models. We would replace them after running time-based validation.”
+- Say MAE as “M-A-E” and WAPE as “wap-ee.”
+
+SLIDE 1 — Bias–Variance Diagnosis
+“Good morning. Hamara case study demand forecasting team ke three models ko debug karne ke baare mein hai. Hum dekhenge ki training aur test errors kya signal dete hain, aur next experiment kya hona chahiye. Is presentation ke sample scores illustrative hain because actual dataset nahi diya gaya.”
+
+SLIDE 2 — The decision in one minute
+“Short answer: Model A ke training aur test dono errors high hain, so it likely has high bias, yaani model important pattern capture nahi kar raha. Model B training par bahut achha hai but test par poor, so it likely has high variance, yaani overfitting. Model C ke errors moderate aur close hain, so abhi ke liye ye balanced benchmark hai. Final champion choose karne se pehle evaluation audit karenge.”
+
+SLIDE 3 — Set up the forecast fairly
+“Forecasting mein random train-test split sahi nahi hota, kyunki future weeks accidentally training mein aa sakte hain. Hum time order maintain karenge. Har model ko same weeks aur same metric par compare karenge. MAE average absolute mistake ko units mein batata hai. Bias batata hai ki forecast average mein zyada hai ya kam. Zero demand hone par MAPE misleading ho sakta hai, isliye hum usse avoid karenge.”
+
+SLIDE 4 — Error table
+“Is illustrative table mein A ka train MAE 18 aur test 20 hai: dono high aur gap chhota. B ka train 2, test 24 hai: gap bahut bada. C ka 10 aur 12 hai: dono moderate aur close. Isliye initial diagnosis A high bias, B high variance, C balanced hai. Ye diagnosis hint hai, final proof nahi.”
+
+If asked what MAE means:“Example: actual demand 10, forecast 8, absolute error 2. Aise sab errors add karke count se divide karte hain. Example slide mein four errors ka sum 7 hai, divided by 4 gives MAE 1.75 units.”
+
+SLIDE 5 — How to read the patterns
+“High bias ka matlab model bahut simple ho sakta hai ya feature signal missing ho sakta hai. High variance mein model training examples memorize karta hai aur new weeks par fail hota hai. Kabhi error noise ya changing market regime ki wajah se bhi high hota hai. Isliye split, leakage aur data quality pehle check karte hain.”
+
+SLIDE 6 — Learning curves
+“Learning curve training rows badhne par train aur validation error dikhata hai. A mein dono high aur close rehte hain, jo underfitting ka signal hai. B mein training error low hai aur validation error zyada, matlab generalization gap hai. C mein dono moderate aur relatively close hain. Agar right side par validation error abhi bhi improve ho raha hai, more representative data help kar sakta hai. Ye curves sketches hain; actual data se replace karna hoga.”
+
+SLIDE 7 — Diagnostic order
+“Pehle confirm karenge ki same rows, metric aur chronological folds use hue. Phir dekhenge koi future information feature mein to nahi. Dono errors high-close hon to bias investigate karenge; training low aur validation high ho to variance ya leakage. Learning curve batayega additional data useful ho sakta hai ya nahi. Last mein seasonal-naive baseline aur final holdout se decision confirm karenge.”
+
+SLIDE 8 — One action per model
+“A ke liye target aur features audit karenge, phir calendar ya planned-promotion signal ek-ek karke test karenge. B ke liye model complexity constrain aur regularization test karenge. C ko benchmark rakhenge aur segment residuals inspect karenge. More data tabhi lenge jab learning curve aur recent history uska benefit support kare. Ek time par ek change karne se result samajhna easy hota hai.”
+
+SLIDE 9 — Risks
+“Score par blindly trust nahi karna chahiye. Time leakage, random split, stockout ke karan censored sales, average metric ke peeche hidden segment errors, aur changing demand sab result ko mislead kar sakte hain. Forecast improve hone ke baad bhi hume check karna hoga ki inventory ya service outcome improve hua.”
+
+SLIDE 10 — Recommendation
+“Final recommendation: C ko provisional benchmark rakho; A mein useful signal investigate karo; B ko regularize aur simplify karo. Sabse pehle time-based evaluation aur feature availability audit. Phir small controlled experiments run karo, rolling validation par compare karo, aur final untouched holdout par confirm karo. Thank you. I’m happy to take questions.”
+
+LIKELY QUESTIONS AND SHORT ANSWERS
+
+1. Why is Model A high bias?
+“Training aur test errors dono high aur close hain, jo underfitting pattern hai. Lekin pehle data quality aur feature availability verify karenge.”
+
+2. Why is Model B high variance?
+“Training error bahut low but test error much higher hai, yani training fit unseen weeks par transfer nahi hua. Leakage and split issues bhi rule out karenge.”
+
+3. Why keep Model C if its test error is not the lowest?
+“Given this pattern, C has the smallest reasonable generalization gap and moderate error. It is a safe benchmark, but all models must be compared on the same rolling folds and business metric.”
+
+4. Will more data fix every model?
+“No. More representative data may help variance if validation error keeps falling with sample size. It will not automatically fix missing features, bad labels, leakage, or a regime shift.”
+
+5. What is the first experiment?
+“Evaluation and timestamp audit, then rerun all models on the same rolling-origin folds. That tells us whether we are debugging the model or the measurement setup.”
+
+6. Why not use MAPE?
+“If actual demand is zero or near zero, MAPE becomes undefined or extremely large. MAE in units plus WAPE is easier to interpret here.”
+
+7. How will you decide a model is better?
+“It should improve a preselected metric across most rolling windows, beat the seasonal-naive baseline, avoid harmful segment regressions, and confirm on the final holdout.”
+
+8. What does high bias mean in simple words?
+“The model is too limited or missing useful information, so it makes similar mistakes even on the data it trained on.”
+
+Closing line if time is short
+“C is our benchmark; first validate the time split, then add signal to A and reduce complexity in B. All figures here are illustrative.”
+
+HOW TO EXPLAIN THE PYTHON CODE (if asked)
+“Code mein pehle chhote example actual aur predicted demand values diye hain. `mae()` har prediction ka absolute error nikal kar average karta hai. Us result se table aur simple diagnosis print hota hai. Phir small example arrays se learning-curve SVG banta hai. Dataset diya nahi gaya tha, isliye ye code real model train nahi karta; ye report ke illustrative calculations ko reproduce karta hai. Real company data milne ke baad hum is demo ko actual chronological train/validation workflow se replace karenge.”
+
+HOW TO RUN THE DEMO
+Open Terminal, go to the project folder, and run:
+  cd ~/Downloads/ml-project
+  python3 05_demo_code.py
+It uses Python’s built-in libraries only. It refreshes the example error CSV and creates the illustrative learning-curve SVG in the same folder.
+
+IF THE TEACHER ASKS ABOUT THE DOWNLOADED DATASET
+“Assignment ke official case mein dataset nahi diya tha, so report ke MAE values illustrative assumptions hain. Reproducibility dikhane ke liye maine separate UCI Online Retail coding demo add kiya. Usme actual transaction se weekly demand banayi, chronological 80/20 split kiya, teen model types aur last-week baseline compare kiya. Public dataset ka test period training se zyada high-demand tha, aur models simple baseline ko beat nahi kar sake. Isliye ise imaginary company models ka measured result nahi bolna chahiye; ye time shift aur honest validation ka example hai.”

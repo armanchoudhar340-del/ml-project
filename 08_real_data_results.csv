@@ -1,0 +1,4 @@
+Model,Model_Type,Train_MAE_units,Test_MAE_units,Train_Test_Gap,Persistence_Test_MAE,Pattern_Diagnosis
+A,Trend-only linear regression,466.388,1415.501,949.113,958.9,Test loses to persistence; inspect time shift / seasonality
+B,Deep CART regression tree,256.133,2030.717,1774.583,958.9,Test loses to persistence; inspect time shift / seasonality
+C,Regularized lag and seasonal ridge,463.749,2107.019,1643.27,958.9,Test loses to persistence; inspect time shift / seasonality

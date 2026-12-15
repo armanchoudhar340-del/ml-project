@@ -1,0 +1,28 @@
+CASE STUDY 39 — REAL DATA DEMONSTRATION
+Dataset: UCI Online Retail; selected StockCode 22197 — SMALL POPCORN HOLDER
+Selected item total positive units: 56,921
+Date span: 2010-11-29 to 2011-12-05 (54 weekly buckets)
+Chronological split: 40 training targets, 10 test targets
+Positive transaction rows included: 531,285
+Cancellation rows skipped: 9,288
+Nonpositive quantity rows skipped: 1,336
+Persistence baseline train MAE: 563.775; test MAE: 958.900 units
+Mean weekly demand: train=741.0; test=2454.5 units
+
+Model metrics (MAE in units; smaller is better):
+Model A (Trend-only linear regression): train=466.388, test=1415.501, gap=949.113; Test loses to persistence; inspect time shift / seasonality
+Model B (Deep CART regression tree): train=256.133, test=2030.717, gap=1774.583; Test loses to persistence; inspect time shift / seasonality
+Model C (Regularized lag and seasonal ridge): train=463.749, test=2107.019, gap=1643.27; Test loses to persistence; inspect time shift / seasonality
+
+Scope and limitations:
+- This is a public historical UK retailer dataset, not the assignment team's private data.
+- We selected the product with the widest number of active weeks; ties use total positive quantity. Cancellations and nonpositive quantities are excluded.
+- Missing product-weeks are filled with zero sales; this can confuse no-sales weeks with stockouts.
+- The data spans about one year; seasonal conclusions are limited.
+- A and C use ridge regression; B is a small teaching CART tree. The diagnosis label is a heuristic, not a statistical test.
+- If a model loses to the last-week persistence baseline, the code flags possible time shift/seasonality before calling the gap overfitting.
+- One-step-ahead test predictions use the immediately previous observed weeks as lags.
+- The assignment's stipulated A/B/C patterns remain illustrative assumptions; these real-data metrics are a separate reproducible demonstration.
+
+Full row-level source: data/raw/Online_Retail.xlsx
+Dataset source: UCI Machine Learning Repository, Online Retail (doi:10.24432/C5BW33)

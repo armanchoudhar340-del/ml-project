@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="540" viewBox="0 0 980 540">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="90" y="35" font-family="Arial" font-size="22" font-weight="bold" fill="#142B4A">Illustrative learning curves</text>
+<text x="90" y="58" font-family="Arial" font-size="13" fill="#536273">Lower MAE is better • Values are sketches, not measured results</text>
+<line x1="90" y1="75" x2="90" y2="415" stroke="#9aa9b5"/>
+<line x1="90" y1="415" x2="880" y2="415" stroke="#9aa9b5"/>
+<text x="20" y="245.0" transform="rotate(-90 20 245.0)" font-family="Arial" font-size="14" fill="#536273">MAE (units)</text>
+<text x="395.0" y="470" font-family="Arial" font-size="14" fill="#536273">Training rows increase →</text>
+<line x1="90" y1="415.0" x2="880" y2="415.0" stroke="#e1e7eb"/>
+<text x="58" y="420.0" font-family="Arial" font-size="12" fill="#536273">0</text>
+<line x1="90" y1="317.9" x2="880" y2="317.9" stroke="#e1e7eb"/>
+<text x="58" y="322.9" font-family="Arial" font-size="12" fill="#536273">10</text>
+<line x1="90" y1="220.7" x2="880" y2="220.7" stroke="#e1e7eb"/>
+<text x="58" y="225.7" font-family="Arial" font-size="12" fill="#536273">20</text>
+<line x1="90" y1="123.6" x2="880" y2="123.6" stroke="#e1e7eb"/>
+<text x="58" y="128.6" font-family="Arial" font-size="12" fill="#536273">30</text>
+<text x="76.0" y="437" font-family="Arial" font-size="12" fill="#536273">20%</text>
+<text x="273.5" y="437" font-family="Arial" font-size="12" fill="#536273">40%</text>
+<text x="471.0" y="437" font-family="Arial" font-size="12" fill="#536273">60%</text>
+<text x="668.5" y="437" font-family="Arial" font-size="12" fill="#536273">80%</text>
+<text x="866.0" y="437" font-family="Arial" font-size="12" fill="#536273">100%</text>
+<polyline points="90.0,191.6 287.5,211.0 485.0,220.7 682.5,230.4 880.0,240.1" fill="none" stroke="#087E8B" stroke-width="3"/>
+<polyline points="90.0,172.1 287.5,191.6 485.0,201.3 682.5,211.0 880.0,220.7" fill="none" stroke="#E3A23B" stroke-width="3"/>
+<text x="700" y="105" font-family="Arial" font-size="15" font-weight="bold" fill="#D49A22">Model A</text>
+<polyline points="90.0,337.3 287.5,366.4 485.0,385.9 682.5,390.7 880.0,395.6" fill="none" stroke="#087E8B" stroke-width="3"/>
+<polyline points="90.0,104.1 287.5,133.3 485.0,152.7 682.5,172.1 880.0,181.9" fill="none" stroke="#E3A23B" stroke-width="3"/>
+<text x="700" y="133" font-family="Arial" font-size="15" font-weight="bold" fill="#C84D4D">Model B</text>
+<polyline points="90.0,259.6 287.5,279.0 485.0,298.4 682.5,308.1 880.0,317.9" fill="none" stroke="#087E8B" stroke-width="3"/>
+<polyline points="90.0,220.7 287.5,249.9 485.0,269.3 682.5,288.7 880.0,298.4" fill="none" stroke="#E3A23B" stroke-width="3"/>
+<text x="700" y="161" font-family="Arial" font-size="15" font-weight="bold" fill="#23816F">Model C</text>
+<line x1="170" y1="495" x2="200" y2="495" stroke="#087E8B" stroke-width="3"/>
+<text x="207" y="500" font-family="Arial" font-size="13" fill="#536273">Training MAE</text>
+<line x1="350" y1="495" x2="380" y2="495" stroke="#E3A23B" stroke-width="3"/>
+<text x="387" y="500" font-family="Arial" font-size="13" fill="#536273">Validation MAE</text>
+</svg>

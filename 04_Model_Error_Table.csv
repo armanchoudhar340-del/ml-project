@@ -1,0 +1,4 @@
+Model,Training_MAE_Illustrative,Test_MAE_Illustrative,Train_Test_Gap,Diagnosis,First_Action
+A,18.0,20.0,2.0,High bias / underfit,Check target and features; add useful signal gradually
+B,2.0,24.0,22.0,High variance / overfit,Check leakage and split; regularize or simplify
+C,10.0,12.0,2.0,Balanced candidate,Keep as benchmark; inspect segment residuals
